@@ -1,0 +1,49 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-html-config
+  namespace: dev-chaima
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>TP k8s Multi-services</title>
+    </head>
+    <body>
+        <h1>Mon Application Kubernetes</h1>
+        <button id="btn">Récupérer mon IP</button>
+        <p id="result"></p>
+
+        <script>
+            document.getElementById('btn').addEventListener('click', () => {
+                fetch('/api/v0/ip') // Appel transparent via chemin relatif
+                    .then(response => response.json())
+                    .then(data => {
+                        document.getElementById('result').innerText = "Votre IP Pod : " + data.ip;
+                    });
+            });
+        </script>
+    </body>
+    </html>
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms-nginx
+  namespace: dev-chaima
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          ports:
+            - containerPort: 80

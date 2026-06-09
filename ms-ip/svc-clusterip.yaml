@@ -1,0 +1,31 @@
+# Version de l'API Kubernetes utilisée pour les Services
+apiVersion: v1
+
+# Type de ressource
+kind: Service
+
+metadata:
+  # Nom du service
+  name: ms-ip-clusterip
+
+  # Namespace dans lequel créer le service
+  namespace: dev-chaima
+
+spec:
+  # Type ClusterIP (par défaut)
+  # Accessible uniquement à l'intérieur du cluster
+  type: ClusterIP
+
+  # Sélectionne les pods ayant le label app=ms-ip
+  selector:
+    app: ms-ip
+
+  ports:
+    # Port exposé par le service
+    - port: 80
+
+      # Port du container ciblé
+      targetPort: 8080
+
+      # Protocole utilisé
+      protocol: TCP

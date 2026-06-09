@@ -1,0 +1,32 @@
+# Version de l'API Kubernetes
+apiVersion: v1
+
+# Type de ressource
+kind: Service
+
+metadata:
+  # Nom du service
+  name: ms-ip-nodeport
+
+  # Namespace
+  namespace: dev-chaima
+
+spec:
+  # Type NodePort
+  # Accessible depuis l'extérieur via l'IP d'un nœud
+  type: NodePort
+
+  # Sélection des pods
+  selector:
+    app: ms-ip
+
+  ports:
+    - port: 80
+
+      # Port du container
+      targetPort: 8080
+
+      # Port exposé sur chaque nœud
+      nodePort: 32000
+
+      protocol: TCP

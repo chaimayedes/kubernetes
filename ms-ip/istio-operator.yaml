@@ -1,0 +1,8 @@
+apiVersion: install.istio.io/v1alpha1
+kind: IstioOperator
+spec:
+  profile: minimal # Installe uniquement le strict nécessaire (Istiod)
+  components:
+    ingressGateways:
+      - name: istio-ingressgateway
+        enabled: false # On désactive l'ancien composant comme demandé

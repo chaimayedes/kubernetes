@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: ms-ip
+  namespace: dev-chaima
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: ms-ip
+
+  template:
+    metadata:
+      labels:
+        app: ms-ip
+
+    spec:
+      imagePullSecrets:
+        - name: regcred
+
+      containers:
+        - name: ms-ip
+
+          image: 10.54.56.39:5000/ms-ip-chaima:v1
+
+          ports:
+            - containerPort: 3000
+
+          readinessProbe:
+            httpGet:
+              path: /api/v0/ip
+              port: 3000
+
+            initialDelaySeconds: 5
+            periodSeconds: 5
